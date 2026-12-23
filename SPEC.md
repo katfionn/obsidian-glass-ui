@@ -1,6 +1,6 @@
-# Obsidian Glass UI Component Specification (v1.0.0)
+# Obsidian Glass UI Component Specification (v1.1.0)
 
-This specification defines the unified visual tokens, spacing rhythm, component anatomy, interaction states, and performance budgets for **AIVeo3 Studio** and compatible Obsidian-Sapphire web applications.
+This specification defines the unified visual tokens, spacing rhythm, geometric SVG iconography, component anatomy, interaction states, and performance budgets for **AIVeo3 Studio** and compatible Obsidian-Sapphire web applications.
 
 ---
 
@@ -88,7 +88,7 @@ All rounded surfaces declare `corner-shape: squircle` inside `@supports (corner-
 
 - **Segmented Group (`.cap-groups`)**: `padding: 4px`, `gap: 4px`, `border-radius: var(--radius-pill)`, subtle glass track.
 - **Group Pill (`.group-pill`)**: `min-height: 34px`, `padding: 6px 15px`, `font-size: 13px`, `font-weight: 600`.
-- **Action Pill (Composer Toolbar Pills)**: `height: 38px`, `padding: 0 14px`, `gap: 8px`, `border-radius: var(--radius-pill)`, `background: rgba(255, 255, 255, 0.06)`, `border: 1px solid var(--border-glass)`.
+- **Action Pill (Composer Toolbar Pills)**: `height: 36px`, `padding: 0 14px`, `gap: 7px`, `border-radius: var(--radius-pill)`, `background: rgba(255, 255, 255, 0.06)`, `border: 1px solid var(--border-glass)`.
 - **Status Badges (`.pill-badge`)**: `padding: 3px 10px`, `font-size: 11.5px`, `font-weight: 600`, `border-radius: var(--radius-pill)`.
 
 ### 2.3 Inputs, Textareas & Visual Upload Slots
@@ -103,11 +103,11 @@ All rounded surfaces declare `corner-shape: squircle` inside `@supports (corner-
 - **Portal Rendering**: All dropdown menus and composer popovers render above clipping ancestors (`z-index: 90–140`) with `background: var(--bg-popover)` and `backdrop-filter: blur(22px) saturate(165%)`.
 - **Menu Container**: `padding: 8px`, `border-radius: 18px`, `gap: 4px`, `box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58)`.
 - **Menu Item**: `min-height: 40px`, `padding: 9px 13px`, `border-radius: 11px`, `gap: 10px`.
-- **Settings Popover**: Consolidates Aspect Ratio (visual frame icons), Duration (segmented pills + slider), Resolution, and Toggles into a single `360px–420px` floating card on desktop or full-width bottom sheet on mobile.
+- **Settings Popover**: Consolidates Aspect Ratio (visual frame icons), Duration (segmented pills), Negative Prompt, and mobile-only model cards into a single `360px–420px` floating card on desktop or full-width bottom sheet on mobile.
 
 ### 2.5 Color Palette Picker ("调色盘 / 色卡")
 
-- **Trigger Pill**: Standard `38px` capsule pill (`🎨 调色盘`). When a palette is selected, the pill background morphs into the palette's signature gradient with a clear `×` button.
+- **Trigger Pill**: Standard `36px` capsule pill (`调色盘` + bespoke palette SVG icon). When a palette is selected, the pill background morphs into the palette's signature gradient with a clear `×` button.
 - **Popover Panel**:
   - Top tabs: `所有配色` | `我的配色`
   - Custom creator: `+ 新增配色方案` (palette name + 5 HEX color pickers, persisted to `localStorage`)
@@ -125,11 +125,33 @@ All rounded surfaces declare `corner-shape: squircle` inside `@supports (corner-
 - **Tables (`.glass-table`)**: `th, td { padding: 13px 16px; }`, `font-size: 13px`, subtle row hover highlight `rgba(255, 255, 255, 0.035)`.
 - **Zero-Blank-Flash Skeletons**: Never wipe a content pane to empty during network fetches. Render structured `.skeleton-card` / `.skeleton-row` blocks powered by `.shimmer-layer` (keeping stable container height) and pair with in-memory Stale-While-Revalidate (SWR) caching.
 
+### 2.8 Bespoke Geometric SVG Icon System (`icons.js`)
+
+- **Zero Emojis**: Replace all platform-inconsistent emoji glyphs across navigation, composers, media cards, drawers, and admin hubs with geometric SVG icons (`viewBox="0 0 24 24"`, `stroke-width="1.7"`, `stroke-linecap="round"`, `stroke-linejoin="round"`, `stroke="currentColor"`).
+- **Size Scale**:
+  - `.ui-ico-xs`: `12px × 12px` (chevrons, clear `×`, inline micro badges)
+  - `.ui-ico-sm`: `14px × 14px` (buttons, composer pills, card footer actions)
+  - `.ui-ico` (default): `15px × 15px` (dropdown items, toolbar controls)
+  - `.ui-ico-lg`: `26px × 26px` (video play overlay, empty-state accents)
+
+### 2.9 Viewport-Pinned Composer & Visual Template Picker Modal
+
+- **Transform-Safe Fixed Docking**: Keep fixed bottom composers (`position: fixed; bottom: calc(24px + var(--safe-bottom))`) outside any view container that applies CSS `transform`, and use opacity-only view enter animations (`@keyframes viewEnter { from { opacity: 0 } to { opacity: 1 } }`) so viewport pinning never degrades to document flow.
+- **Compact Two-Tab Domain Rail**: Align the vertical left rail (`align-self: start`) with compact padding so there is zero empty vertical dead space above or below the active tabs.
+- **Single-Row Top Control Strip**: On desktop (`>= 861px`), enforce `flex-wrap: nowrap` on `.composer-top-strip` with a single authoritative model selector (no duplicate model selectors or wrapping hint text) and no redundant collapse chevron button.
+- **Visual Template Picker Modal**: Nest template selection inside each primary domain (Video / Image) via a top-strip trigger pill. Present preset combinations as visual cover cards (`.template-card`, compressed WebP/SVG covers `<= 60KB` each) with ratio/duration badges; selecting a template locks preset parameters and reveals only core input fields (with optional details inside a clean collapsible `<details>` block and zero demo/policy banners).
+
+### 2.10 Aspect-Ratio-Accurate Media Frames & Capability-Gated Actions
+
+- **True Aspect-Ratio Frames**: Never force `aspect-ratio: 16 / 9; object-fit: cover` on mixed-ratio AI outputs. Bind the frame's `aspect-ratio` to the requested ratio and refine to `naturalWidth / naturalHeight` on `onload` with `object-fit: contain` and balanced bounds (`min-height: 200px; max-height: 440px`).
+- **Capability-Gated Action Visibility**: For optional model-dependent features (such as brush/canvas mask editing), render **only** the clean action button when the selected model supports it and hide it completely when unsupported—avoid noisy status badges like "✓ Supported" or "Not enabled".
+- **Direct Workflow Actions on Cards**: Clicking the media frame itself opens the HD lightbox, freeing card footer slots for high-value next actions (e.g., **Image-to-Video** on generated images, **Download**, and **Copy Prompt**).
+
 ---
 
 ## 3. Performance & Anti-Flash Budget
 
 1. **Ambient Background**: Keep `filter: blur(...)` on animated ambient orbs `<= 32px` (use multi-stop radial/conic gradients for soft feathering instead of `100px+` Gaussian blurs).
 2. **Backdrop Filter Discipline**: Use `blur(16px)` for standard in-flow cards and `blur(22px)` for elevated popovers/modals.
-3. **No Full-Viewport ViewTransition Snapshots on Async Views**: Use lightweight GPU-only CSS enter animations (`opacity` + `translateY(6px)`) instead of `document.startViewTransition` when switching async data views.
+3. **Opacity-Only Async View Transitions**: Use GPU-composited opacity-only enter animations (`@keyframes viewEnter`) instead of `document.startViewTransition` or `transform` animations on containers that host `position: fixed` elements.
 4. **SWR + Fingerprinted Diffing**: Serve cached view data immediately (`0ms`), revalidate silently in the background, and skip DOM rebuilds when the data fingerprint is unchanged.
