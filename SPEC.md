@@ -1,6 +1,6 @@
-# Obsidian Glass UI Component Specification (v1.1.0)
+# Obsidian Glass UI Component Specification (v1.0.0)
 
-This specification defines the unified visual tokens, spacing rhythm, geometric SVG iconography, component anatomy, interaction states, and performance budgets for **AIVeo3 Studio** and compatible Obsidian-Sapphire web applications.
+This specification defines the unified visual tokens, spacing rhythm, component anatomy, interaction states, and performance budgets for **AIVeo3 Studio** and compatible Obsidian-Sapphire web applications.
 
 ---
 
@@ -88,7 +88,7 @@ All rounded surfaces declare `corner-shape: squircle` inside `@supports (corner-
 
 - **Segmented Group (`.cap-groups`)**: `padding: 4px`, `gap: 4px`, `border-radius: var(--radius-pill)`, subtle glass track.
 - **Group Pill (`.group-pill`)**: `min-height: 34px`, `padding: 6px 15px`, `font-size: 13px`, `font-weight: 600`.
-- **Action Pill (Composer Toolbar Pills)**: `height: 36px`, `padding: 0 14px`, `gap: 7px`, `border-radius: var(--radius-pill)`, `background: rgba(255, 255, 255, 0.06)`, `border: 1px solid var(--border-glass)`.
+- **Action Pill (Composer Toolbar Pills)**: `height: 38px`, `padding: 0 14px`, `gap: 8px`, `border-radius: var(--radius-pill)`, `background: rgba(255, 255, 255, 0.06)`, `border: 1px solid var(--border-glass)`.
 - **Status Badges (`.pill-badge`)**: `padding: 3px 10px`, `font-size: 11.5px`, `font-weight: 600`, `border-radius: var(--radius-pill)`.
 
 ### 2.3 Inputs, Textareas & Visual Upload Slots
@@ -103,11 +103,11 @@ All rounded surfaces declare `corner-shape: squircle` inside `@supports (corner-
 - **Portal Rendering**: All dropdown menus and composer popovers render above clipping ancestors (`z-index: 90–140`) with `background: var(--bg-popover)` and `backdrop-filter: blur(22px) saturate(165%)`.
 - **Menu Container**: `padding: 8px`, `border-radius: 18px`, `gap: 4px`, `box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58)`.
 - **Menu Item**: `min-height: 40px`, `padding: 9px 13px`, `border-radius: 11px`, `gap: 10px`.
-- **Settings Popover**: Consolidates Aspect Ratio (visual frame icons), Duration (segmented pills), Negative Prompt, and mobile-only model cards into a single `360px–420px` floating card on desktop or full-width bottom sheet on mobile.
+- **Settings Popover**: Consolidates Aspect Ratio (visual frame icons), Duration (segmented pills + slider), Resolution, and Toggles into a single `360px–420px` floating card on desktop or full-width bottom sheet on mobile.
 
 ### 2.5 Color Palette Picker ("调色盘 / 色卡")
 
-- **Trigger Pill**: Standard `36px` capsule pill (`调色盘` + bespoke palette SVG icon). When a palette is selected, the pill background morphs into the palette's signature gradient with a clear `×` button.
+- **Trigger Pill**: Standard `38px` capsule pill (`🎨 调色盘`). When a palette is selected, the pill background morphs into the palette's signature gradient with a clear `×` button.
 - **Popover Panel**:
   - Top tabs: `所有配色` | `我的配色`
   - Custom creator: `+ 新增配色方案` (palette name + 5 HEX color pickers, persisted to `localStorage`)
@@ -124,6 +124,16 @@ All rounded surfaces declare `corner-shape: squircle` inside `@supports (corner-
 
 - **Tables (`.glass-table`)**: `th, td { padding: 13px 16px; }`, `font-size: 13px`, subtle row hover highlight `rgba(255, 255, 255, 0.035)`.
 - **Zero-Blank-Flash Skeletons**: Never wipe a content pane to empty during network fetches. Render structured `.skeleton-card` / `.skeleton-row` blocks powered by `.shimmer-layer` (keeping stable container height) and pair with in-memory Stale-While-Revalidate (SWR) caching.
+
+---
+
+## 3. Performance & Anti-Flash Budget
+
+1. **Ambient Background**: Keep `filter: blur(...)` on animated ambient orbs `<= 32px` (use multi-stop radial/conic gradients for soft feathering instead of `100px+` Gaussian blurs).
+2. **Backdrop Filter Discipline**: Use `blur(16px)` for standard in-flow cards and `blur(22px)` for elevated popovers/modals.
+3. **No Full-Viewport ViewTransition Snapshots on Async Views**: Use lightweight GPU-only CSS enter animations (`opacity` + `translateY(6px)`) instead of `document.startViewTransition` when switching async data views.
+4. **SWR + Fingerprinted Diffing**: Serve cached view data immediately (`0ms`), revalidate silently in the background, and skip DOM rebuilds when the data fingerprint is unchanged.
+
 
 ### 2.8 Bespoke Geometric SVG Icon System (`icons.js`)
 
@@ -147,11 +157,22 @@ All rounded surfaces declare `corner-shape: squircle` inside `@supports (corner-
 - **Capability-Gated Action Visibility**: For optional model-dependent features (such as brush/canvas mask editing), render **only** the clean action button when the selected model supports it and hide it completely when unsupported—avoid noisy status badges like "✓ Supported" or "Not enabled".
 - **Direct Workflow Actions on Cards**: Clicking the media frame itself opens the HD lightbox, freeing card footer slots for high-value next actions (e.g., **Image-to-Video** on generated images, **Download**, and **Copy Prompt**).
 
----
+## 11. v2.6.0 Component Specifications
 
-## 3. Performance & Anti-Flash Budget
+### 11.1 Unified Modal & Popover Close Button (`.modal-close-icon-btn`)
+- **Geometry**: `34px × 34px` circular hit target (`border-radius: 999px`), centered `16px` stroke-only `×` SVG icon.
+- **Surface**: `rgba(255, 255, 255, 0.05)` fill with `1px solid rgba(255, 255, 255, 0.12)` border; hover elevates to `rgba(255, 255, 255, 0.12)` and `#f8fafc` foreground.
+- **Rule**: All dialogs, lightboxes, drawers, and floating popovers share this single close control—no mixed text-button (`关闭 ×`) vs. bare-icon close controls.
 
-1. **Ambient Background**: Keep `filter: blur(...)` on animated ambient orbs `<= 32px` (use multi-stop radial/conic gradients for soft feathering instead of `100px+` Gaussian blurs).
-2. **Backdrop Filter Discipline**: Use `blur(16px)` for standard in-flow cards and `blur(22px)` for elevated popovers/modals.
-3. **Opacity-Only Async View Transitions**: Use GPU-composited opacity-only enter animations (`@keyframes viewEnter`) instead of `document.startViewTransition` or `transform` animations on containers that host `position: fixed` elements.
-4. **SWR + Fingerprinted Diffing**: Serve cached view data immediately (`0ms`), revalidate silently in the background, and skip DOM rebuilds when the data fingerprint is unchanged.
+### 11.2 Media-Overlay Action Buttons (`.media-corner-download-btn` / `.media-corner-edit-btn`)
+- **Placement**: Pinned inside `.ai-media-frame` with `10px` corner inset — **top-right** for icon-only download (`.media-corner-download-btn`, `34px` circle, `17px` icon), **bottom-left** for edit pill (`.media-corner-edit-btn`).
+- **Surface**: Translucent frosted obsidian (`rgba(8, 12, 24, 0.58)` + `backdrop-filter: blur(12px)`, `1px solid rgba(255, 255, 255, 0.22)`).
+- **Card Proportion**: Media containers use `width: fit-content; object-fit: contain` so portrait and landscape cards hug the actual media aspect ratio with zero excess right-hand blank space.
+
+### 11.3 2×3 Scrollable Model Card Popover (`.model-card-popover`)
+- **Layout**: `grid-template-columns: repeat(2, minmax(0, 1fr))` with `10px` gap and `max-height: 258px; overflow-y: auto` displaying 3 full card rows (`min-height: 74px`) at a time on desktop (`1` column on viewports `<= 720px`).
+- **Card Anatomy**: Top row shows model display name (ellipsis) + active checkmark; bottom metadata row shows provider account label + compact monospace aspect-ratio hint.
+
+### 11.4 Server Pagination Bar (`.og-pagination`)
+- **Structure**: Left metadata summary (`共 N 条 · 第 P / T 页`), right button cluster (`上一页`, numbered pages with `…` ellipsis windowing, `下一页`), default `page_size = 15`.
+- **Button Tokens**: `min-width: 34px; height: 34px; border-radius: 10px`, active page highlighted with `#2563eb` sapphire fill and `#60a5fa` border; disabled edge buttons at `0.38` opacity.
