@@ -176,3 +176,21 @@ All rounded surfaces declare `corner-shape: squircle` inside `@supports (corner-
 ### 11.4 Server Pagination Bar (`.og-pagination`)
 - **Structure**: Left metadata summary (`共 N 条 · 第 P / T 页`), right button cluster (`上一页`, numbered pages with `…` ellipsis windowing, `下一页`), default `page_size = 15`.
 - **Button Tokens**: `min-width: 34px; height: 34px; border-radius: 10px`, active page highlighted with `#2563eb` sapphire fill and `#60a5fa` border; disabled edge buttons at `0.38` opacity.
+
+
+## 12. v2.7.x Component Specifications
+
+### 12.1 Media Slot Action Bubble & Library Picker Modal (`.media-source-bubble`, `.media-picker-modal`)
+- **Action Bubble**: Floating obsidian popover (`background: var(--og-bg-popover)`, `backdrop-filter: blur(var(--blur-popover))`, `border: 1px solid var(--og-border-strong)`, `border-radius: var(--radius-sm)`) anchored above/beside the media slot with two vertical actions (`素材库选取` / `本地上传`), dismissible on outside click or `Escape`.
+- **Library Picker Modal**: Matches the Visual Template Picker modal dimensions (`border-radius: var(--radius-xl)`), uses unified `.modal-close-icon-btn`, enforces slot-defined max selection count and strict mode media-type filtering, and preserves SHA-1 deduplicated `created_at` timestamps on local uploads.
+
+### 12.2 Prompt `@` Inline Mention Tag Backdrop (`.composer-prompt-backdrop`, `.prompt-mention-tag`)
+- **Mirror Layer**: Transparent-text backdrop aligned pixel-for-pixel behind `.composer-main-textarea` (`z-index: 1` vs textarea `z-index: 2`, synchronized scroll) so inline `@#N_filename...` references render as glowing obsidian-sapphire pills (`rgba(99, 102, 241, 0.30)` with `1px` specular ring for images; emerald tint `.prompt-mention-tag--video` for videos) without disrupting native caret/IME editing.
+
+### 12.3 Two-Step Provider & Billing-Variant Card Grid (`.pe-variant-grid`, `.pe-variant-card`)
+- **Layout**: Responsive auto-fill grid (`minmax(240px, 1fr)`, `gap: 8px`) replacing dense dropdowns when selecting a provider's API variant.
+- **Card Anatomy**: `border-radius: var(--radius-sm)`, `background: rgba(255, 255, 255, 0.03)`, `border: 1px solid var(--og-border-glass)`, hover `translateY(-1px)`, active sapphire/indigo ring; top row displays variant name + semantic `.pe-bill-badge` pill (`按量付费` sapphire, `专属 MaaS` purple, `订阅计划` emerald, `中转网关` amber), bottom row displays truncated monospace Base URL.
+
+### 12.4 Full-Screen Standalone Server Logs Console (`.slogs-page`, `.slogs-kv-grid`, `.slogs-raw-pre`)
+- **Layout**: Dedicated full-viewport admin surface (`/server-log`, `/slogs`, `/server_log`) with top bar title `服务日志` and single right-aligned `返回工作台` ghost button.
+- **Dual Inspection Pane**: Left compact status-badged request list (`.slogs-status-pill.ok` / `.err`, red left inset bar on error rows) paired with a right detail drawer toggling between structured key-value cards (`.slogs-kv-grid`, `.slogs-kv-item`) and redacted raw JSON payload view (`.slogs-raw-pre`).
