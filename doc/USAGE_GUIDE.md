@@ -4,20 +4,21 @@
 
 ---
 
-## 1. 两种引入方式
+## 1. 三种引入方式
 
-### 方式 A：一键全量引入（推荐新项目）
+### 方式 A：一键全量引入（HTML / 原生项目推荐）
 
-直接引入根目录的 `obsidian-glass.css` 和 `icons.js`，自动按正确层叠顺序加载 **Token → Base → Motion → Components**：
+直接引入根目录的 `obsidian-glass.css`、`icons.js` 和 `icons.ext.js`，自动按正确层叠顺序加载 **Token → Base → Motion → Components → Admin Extension**：
 
 ```html
 <link rel="stylesheet" href="/obsidian-glass-ui/obsidian-glass.css" />
 <script defer src="/obsidian-glass-ui/icons.js"></script>
+<script defer src="/obsidian-glass-ui/icons.ext.js"></script>
 ```
 
-### 方式 B：按需分层引入（推荐已有项目增量接入）
+### 方式 B：按需分层引入（已有项目增量接入）
 
-**必须最先引入 `tokens.css`**，再按需挑取动效和组件样式文件：
+**必须最先引入 `tokens.css`**，再按需挑取动效、基础组件或管理台扩展样式文件（`*.ext.css`）：
 
 ```html
 <!-- 1. 核心令牌（必选） -->
@@ -31,16 +32,51 @@
 <link rel="stylesheet" href="/obsidian-glass-ui/styles/motion/keyframes.css" />
 <link rel="stylesheet" href="/obsidian-glass-ui/styles/motion/ambient-lights.css" />
 <link rel="stylesheet" href="/obsidian-glass-ui/styles/motion/transitions.css" />
+<link rel="stylesheet" href="/obsidian-glass-ui/styles/motion/motion-admin.ext.css" />
 
-<!-- 4. 组件库（按需） -->
+<!-- 4. 组件库与管理台扩展（按需） -->
 <link rel="stylesheet" href="/obsidian-glass-ui/styles/components/buttons.css" />
+<link rel="stylesheet" href="/obsidian-glass-ui/styles/components/buttons-badges.ext.css" />
 <link rel="stylesheet" href="/obsidian-glass-ui/styles/components/badges-pills.css" />
 <link rel="stylesheet" href="/obsidian-glass-ui/styles/components/forms-inputs.css" />
+<link rel="stylesheet" href="/obsidian-glass-ui/styles/components/forms-inputs.ext.css" />
 <link rel="stylesheet" href="/obsidian-glass-ui/styles/components/popovers-modals.css" />
+<link rel="stylesheet" href="/obsidian-glass-ui/styles/components/popovers-modals.ext.css" />
 <link rel="stylesheet" href="/obsidian-glass-ui/styles/components/cards-grids.css" />
+<link rel="stylesheet" href="/obsidian-glass-ui/styles/components/admin-shells-cards.ext.css" />
 <link rel="stylesheet" href="/obsidian-glass-ui/styles/components/navigation-shells.css" />
 <link rel="stylesheet" href="/obsidian-glass-ui/styles/components/media-waterfall.css" />
 <link rel="stylesheet" href="/obsidian-glass-ui/styles/components/tables-logs.css" />
+```
+
+### 方式 C：React + TypeScript 零依赖适配层
+
+`adapters/react/` 仅依赖 `react` 与 `react-dom`，无 Tailwind、Lucide 或其他 UI 库依赖，覆盖全部基础组件与管理台扩展组件：
+
+```tsx
+import 'obsidian-glass-ui/obsidian-glass.css';
+import {
+  OgAmbientBackdrop,
+  OgAdminShell,
+  OgButton,
+  OgSelect,
+  OgModal,
+  OgTable,
+  OgKpiCard,
+  useOgEcoMode,
+} from 'obsidian-glass-ui/adapters/react';
+
+export function Dashboard() {
+  const { ecoMode, toggleEcoMode } = useOgEcoMode();
+  return (
+    <>
+      <OgAmbientBackdrop cursorGlow />
+      <OgButton variant="primary" onClick={toggleEcoMode}>
+        {ecoMode ? '关闭省电模式' : '开启省电模式'}
+      </OgButton>
+    </>
+  );
+}
 ```
 
 ---
@@ -63,7 +99,7 @@
 </section>
 ```
 
-### 2.2 统一弹窗与关闭按钮（Desktop 居中 / Mobile 自动转底部 Sheet）
+### 2.2 统一弹窗与抽屉（Desktop 居中/右侧滑出 / Mobile 自动转底部 Sheet）
 
 ```html
 <div class="modal-backdrop">
@@ -83,10 +119,12 @@
 </div>
 ```
 
+> 右侧滑出抽屉可复用 `.modal-backdrop--drawer` 与 `.modal-dialog--drawer`（宽抽屉为 `.modal-dialog--drawer-lg`），React 中直接使用 `<OgModal variant="drawer" />`。
+
 ### 2.3 统一几何 SVG 图标调用（严禁使用 Emoji）
 
 ```js
-// 通过全局工具渲染统一 1.7px 线宽、currentColor 继承的几何图标
+// icons.ext.js 加载后会自动将 16 枚管理台图标并入 window.ObsidianGlassIcons.PATHS（共 52 枚）
 const iconSvg = window.ObsidianGlassIcons.svg("sparkles", "ui-ico-sm");
 button.innerHTML = `${iconSvg}<span>开始生成</span>`;
 ```
@@ -98,7 +136,7 @@ button.innerHTML = `${iconSvg}<span>开始生成</span>`;
 - `.ui-ico-md` (`18px`)：独立图标按钮、空状态
 - `.ui-ico-lg` (`26px`)：播放浮层、大图标占位
 
-### 2.4 背景环境光（可选，GPU `blur <= 32px` 预算内）
+### 2.4 背景环境光与 Eco 低性能降级模式
 
 ```html
 <div class="ambient-bg" aria-hidden="true">
@@ -108,6 +146,8 @@ button.innerHTML = `${iconSvg}<span>开始生成</span>`;
   <div class="ambient-orb ambient-orb--fixed-breathe"></div>
 </div>
 ```
+
+低配设备或需要极致流畅度时，为 `document.body` 添加 `.eco-mode` 类（或调用 React `useOgEcoMode()`），自动关闭毛玻璃滤镜与光球动画，切换为纯色深蓝黑曜石高对比模式。
 
 ---
 

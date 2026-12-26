@@ -1,0 +1,11 @@
+/* ==========================================================================
+ * Obsidian Glass UI — Enterprise Admin & Controls Delta Bundle
+ * Framework-agnostic pure CSS extension layer.
+ * Import AFTER upstream `obsidian-glass.css` (zero overwrite of base files).
+ * ========================================================================== */
+
+@import "./styles/motion/motion-admin.ext.css";
+@import "./styles/components/forms-inputs.ext.css";
+@import "./styles/components/popovers-modals.ext.css";
+@import "./styles/components/buttons-badges.ext.css";
+@import "./styles/components/admin-shells-cards.ext.css";

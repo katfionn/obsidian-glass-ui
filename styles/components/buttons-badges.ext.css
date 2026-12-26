@@ -1,0 +1,223 @@
+/* ==========================================================================
+ * Obsidian Glass UI — Delta Extension: Button, Badge, Status Dot, Filter & Code Block Variants
+ * Target Upstream Modules:
+ *   - styles/components/buttons.css
+ *   - styles/components/badges-pills.css
+ * Conforms strictly to tokens.css (--og-*, --space-*, --radius-*, --dur-*, --ease-*)
+ * ========================================================================== */
+
+/* --------------------------------------------------------------------------
+ * 1. Compact & Active Variants of .btn-icon (for dense topbars & toolbars)
+ * -------------------------------------------------------------------------- */
+.btn-icon--sm {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-xs);
+}
+
+.btn-icon--active,
+.btn-icon[aria-pressed="true"] {
+  background: rgba(77, 142, 255, 0.20);
+  border-color: rgba(77, 142, 255, 0.46);
+  color: #93c5fd;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* --------------------------------------------------------------------------
+ * 2. Floating Version / Release Badge (.og-version-badge + --inline variant)
+ * -------------------------------------------------------------------------- */
+.og-version-badge {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-3);
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(11, 16, 30, 0.72);
+  backdrop-filter: blur(var(--blur-card)) saturate(145%);
+  -webkit-backdrop-filter: blur(var(--blur-card)) saturate(145%);
+  border: 1px solid var(--og-border-glass);
+  color: var(--og-text-secondary);
+  font-family: var(--og-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(0, 0, 0, 0.36);
+  transition:
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    background var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-spring-snappy);
+}
+
+.og-version-badge:hover {
+  border-color: var(--og-border-strong);
+  background: rgba(16, 23, 40, 0.88);
+  color: var(--og-text-primary);
+  transform: translateY(-1px);
+}
+
+.og-version-badge--inline {
+  position: static;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+/* --------------------------------------------------------------------------
+ * 3. Extended Semantic Variants of .pill-badge + Status Dot (.og-status-dot)
+ * -------------------------------------------------------------------------- */
+.pill-orange {
+  background: rgba(249, 115, 22, 0.16);
+  border-color: rgba(251, 146, 60, 0.36);
+  color: #fdba74;
+}
+
+.pill-purple {
+  background: rgba(168, 85, 247, 0.16);
+  border-color: rgba(192, 132, 252, 0.36);
+  color: #d8b4fe;
+}
+
+.pill-cyan {
+  background: rgba(56, 189, 248, 0.15);
+  border-color: rgba(56, 189, 248, 0.34);
+  color: #7dd3fc;
+}
+
+.pill-primary {
+  background: var(--og-primary-soft);
+  border-color: rgba(77, 142, 255, 0.38);
+  color: #93c5fd;
+}
+
+.og-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.og-status-dot--pulse {
+  animation: og-status-pulse 1.8s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+ * 4. Quick-Filter Chip Bar (.og-filter-bar, .og-filter-chip)
+ *    Variants: solid luminous sapphire active (default) & --soft glass active
+ * -------------------------------------------------------------------------- */
+.og-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.og-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--ctl-h-xs);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--og-border-glass);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--og-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-spring-pop),
+    box-shadow var(--dur-fast) ease;
+}
+
+.og-filter-chip:hover:not(:disabled):not(.active) {
+  background: rgba(77, 142, 255, 0.12);
+  border-color: var(--og-border-strong);
+  color: var(--og-text-primary);
+}
+
+.og-filter-chip:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.og-filter-chip.active,
+.og-filter-chip[aria-pressed="true"] {
+  background: var(--og-primary);
+  border-color: rgba(177, 198, 249, 0.44);
+  color: #001c46;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 4px 16px rgba(77, 142, 255, 0.30);
+}
+
+.og-filter-chip--soft.active,
+.og-filter-chip--soft[aria-pressed="true"] {
+  background: rgba(77, 142, 255, 0.22);
+  border-color: rgba(77, 142, 255, 0.42);
+  color: #93c5fd;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.og-filter-chip:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(77, 142, 255, 0.26);
+}
+
+.og-filter-chip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+ * 5. Copyable Code / JSON Block (.og-code-block)
+ *    Complements upstream .slogs-raw-pre with header bar, language tag & copy button.
+ * -------------------------------------------------------------------------- */
+.og-code-block {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--og-border-glass);
+  background: rgba(6, 9, 19, 0.84);
+  overflow: hidden;
+}
+
+.og-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 7px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(16, 22, 38, 0.56);
+  font-family: var(--og-font-mono);
+  font-size: 11px;
+  color: var(--og-text-muted);
+}
+
+.og-code-pre {
+  margin: 0;
+  padding: 12px 14px;
+  font-family: var(--og-font-mono);
+  font-size: 12px;
+  line-height: 1.55;
+  color: #dbeafe;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@media (max-width: 860px) {
+  .btn-icon--sm {
+    width: 38px;
+    height: 38px;
+  }
+  .og-filter-chip {
+    min-height: 36px;
+    padding: 6px 13px;
+  }
+}

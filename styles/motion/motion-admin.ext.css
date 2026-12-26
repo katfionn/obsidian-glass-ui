@@ -1,0 +1,140 @@
+/* ==========================================================================
+ * Obsidian Glass UI — Delta Extension: Drawer Motion, Accordion, Progress, Pulse, Cursor Orb & Eco Mode
+ * Target Upstream Modules:
+ *   - styles/motion/keyframes.css
+ *   - styles/motion/transitions.css
+ *   - styles/motion/ambient-lights.css
+ * Strictly respects <= 32px blur budget & prefers-reduced-motion.
+ * ========================================================================== */
+
+/* 1. Slide-Over Right Drawer Keyframe & Status Pulse Keyframe */
+@keyframes drawer-spring-in {
+  from {
+    opacity: 0.45;
+    transform: translate3d(28px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes og-status-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.48;
+    transform: scale(0.84);
+  }
+}
+
+.drawer-slide-in {
+  animation: drawer-spring-in var(--dur-base) var(--ease-spring) backwards;
+}
+
+/* 2. Smooth CSS Grid Accordion (Sidebar Groups & Collapsible Panels) */
+.og-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--dur-base) var(--ease-spring),
+    opacity var(--dur-fast) ease;
+}
+
+.og-accordion[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.og-accordion > * {
+  overflow: hidden;
+}
+
+/* 3. Determinate Progress Bar Variant (Complements upstream .og-progress-bar--indeterminate) */
+.og-progress-track--md {
+  height: 6px;
+}
+
+.og-progress-bar--determinate {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--og-primary), var(--og-accent-indigo));
+  transition: width var(--dur-slow) var(--ease-spring);
+}
+
+.og-progress-bar--success {
+  background: linear-gradient(90deg, #10b981, var(--og-success));
+}
+
+.og-progress-bar--warn {
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+.og-progress-bar--danger {
+  background: linear-gradient(90deg, #ef4444, #f87171);
+}
+
+/* 4. Cursor-Tracking Ambient Orb Variant (.ambient-orb--cursor, blur <= 32px) */
+.ambient-orb--cursor {
+  width: 420px;
+  height: 420px;
+  top: 0;
+  left: 0;
+  filter: blur(28px); /* Strict <= 32px GPU budget */
+  background: radial-gradient(
+    circle,
+    rgba(96, 165, 250, 0.14) 0%,
+    rgba(99, 102, 241, 0.05) 44%,
+    transparent 72%
+  );
+  transform: translate3d(-999px, -999px, 0);
+  will-change: transform;
+}
+
+/* 5. Low-Performance / Eco Mode Variant (body.eco-mode) */
+body.eco-mode {
+  --blur-card: 0px;
+  --blur-popover: 0px;
+  --blur-backdrop: 0px;
+  --og-bg-card: #101522;
+  --og-bg-subcard: #131a2b;
+  --og-bg-popover: #0e1422;
+}
+
+body.eco-mode .ambient-orb {
+  display: none !important;
+  animation: none !important;
+}
+
+body.eco-mode .ambient-bg {
+  background: linear-gradient(180deg, #080d1a 0%, var(--og-bg-deep) 100%);
+}
+
+body.eco-mode .glass-card,
+body.eco-mode .glass-popover,
+body.eco-mode .composer-popover,
+body.eco-mode .modal-dialog,
+body.eco-mode .modal-backdrop,
+body.eco-mode .og-admin-sidebar,
+body.eco-mode .og-admin-header,
+body.eco-mode .og-select-menu,
+body.eco-mode .og-tooltip-bubble,
+body.eco-mode .og-toast,
+body.eco-mode .og-login-card,
+body.eco-mode .og-version-badge {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb--cursor {
+    display: none !important;
+  }
+  .og-status-dot--pulse {
+    animation: none !important;
+  }
+}

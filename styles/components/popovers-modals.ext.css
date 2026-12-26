@@ -1,0 +1,262 @@
+/* ==========================================================================
+ * Obsidian Glass UI — Delta Extension: Drawers, Confirm Dialogs, Tooltips, Toasts & Avatar Menus
+ * Target Upstream Module: styles/components/popovers-modals.css
+ * Conforms strictly to tokens.css (--og-*, --space-*, --radius-*, --dur-*, --ease-*)
+ * ========================================================================== */
+
+/* --------------------------------------------------------------------------
+ * 1. Slide-Over Right Drawer Variant of .modal-backdrop / .modal-dialog
+ * -------------------------------------------------------------------------- */
+.modal-backdrop--drawer {
+  justify-content: flex-end;
+  align-items: stretch;
+  padding: 0;
+}
+
+.modal-dialog--drawer {
+  width: min(560px, 100vw);
+  height: 100%;
+  max-height: 100dvh;
+  border-radius: 0;
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+  border-left: 1px solid var(--og-border-strong);
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.12), -24px 0 64px rgba(0, 0, 0, 0.58);
+  animation: drawer-spring-in var(--dur-base) var(--ease-spring) backwards;
+}
+
+.modal-dialog--drawer-lg {
+  width: min(760px, 100vw);
+}
+
+/* --------------------------------------------------------------------------
+ * 2. Confirmation Dialog Variant (.modal-dialog--confirm)
+ * -------------------------------------------------------------------------- */
+.modal-dialog--confirm {
+  width: min(440px, 100%);
+  gap: 14px;
+}
+
+.og-confirm-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(77, 142, 255, 0.16);
+  border: 1px solid rgba(77, 142, 255, 0.34);
+  color: #93c5fd;
+}
+
+.og-confirm-icon--warn {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(251, 191, 36, 0.36);
+  color: #fcd34d;
+}
+
+.og-confirm-icon--danger {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(248, 113, 113, 0.38);
+  color: #fca5a5;
+}
+
+/* --------------------------------------------------------------------------
+ * 3. Destructive Menu Item Variant (.og-menu-item--danger)
+ * -------------------------------------------------------------------------- */
+.og-menu-item--danger {
+  color: #f87171;
+}
+
+.og-menu-item--danger:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.16);
+  color: #fecaca;
+}
+
+/* --------------------------------------------------------------------------
+ * 4. Floating Glass Hover Tooltip (.og-tooltip-wrap + .og-tooltip-bubble)
+ *    Directional variants: bottom (default), --top, --left, --right
+ * -------------------------------------------------------------------------- */
+.og-tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.og-tooltip-bubble {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  left: 50%;
+  transform: translate3d(-50%, -4px, 0) scale(0.95);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 1280;
+  padding: 5px 10px;
+  border-radius: 9px;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--og-text-primary);
+  background: var(--og-bg-popover);
+  border: 1px solid var(--og-border-strong);
+  backdrop-filter: blur(var(--blur-card)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--blur-card)) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 12px 32px rgba(0, 0, 0, 0.56);
+  transition: opacity var(--dur-fast) ease, transform var(--dur-fast) var(--ease-spring-pop);
+}
+
+.og-tooltip-wrap:hover .og-tooltip-bubble,
+.og-tooltip-wrap:focus-within .og-tooltip-bubble {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0) scale(1);
+}
+
+.og-tooltip-bubble--top {
+  top: auto;
+  bottom: calc(100% + var(--space-2));
+  transform: translate3d(-50%, 4px, 0) scale(0.95);
+}
+
+.og-tooltip-wrap:hover .og-tooltip-bubble--top,
+.og-tooltip-wrap:focus-within .og-tooltip-bubble--top {
+  transform: translate3d(-50%, 0, 0) scale(1);
+}
+
+.og-tooltip-bubble--left {
+  top: 50%;
+  left: auto;
+  right: calc(100% + var(--space-2));
+  transform: translate3d(4px, -50%, 0) scale(0.95);
+}
+
+.og-tooltip-wrap:hover .og-tooltip-bubble--left,
+.og-tooltip-wrap:focus-within .og-tooltip-bubble--left {
+  transform: translate3d(0, -50%, 0) scale(1);
+}
+
+.og-tooltip-bubble--right {
+  top: 50%;
+  left: calc(100% + var(--space-2));
+  transform: translate3d(-4px, -50%, 0) scale(0.95);
+}
+
+.og-tooltip-wrap:hover .og-tooltip-bubble--right,
+.og-tooltip-wrap:focus-within .og-tooltip-bubble--right {
+  transform: translate3d(0, -50%, 0) scale(1);
+}
+
+/* --------------------------------------------------------------------------
+ * 5. Avatar Ring & User Hover Popover Card (.og-avatar-btn, .og-user-popover)
+ * -------------------------------------------------------------------------- */
+.og-avatar-btn {
+  width: 36px;
+  height: 36px;
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: linear-gradient(135deg, rgba(77, 142, 255, 0.78), rgba(99, 102, 241, 0.82));
+  box-shadow: 0 0 18px rgba(77, 142, 255, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-spring-pop), box-shadow var(--dur-fast) ease;
+}
+
+.og-avatar-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 24px rgba(77, 142, 255, 0.44);
+}
+
+.og-avatar-btn:active {
+  transform: scale(0.95);
+}
+
+.og-avatar-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: #0b101e;
+  color: var(--og-text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.og-avatar-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.og-user-popover {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: 256px;
+  padding: 10px;
+  border-radius: 20px;
+  z-index: 1260;
+  animation: gs-pop-down var(--dur-fast) var(--ease-spring-snappy) backwards;
+}
+
+.og-user-popover-header {
+  padding: 8px 10px 10px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+ * 6. Frosted Glass Toast Notification (.og-toast + Semantic Variants)
+ * -------------------------------------------------------------------------- */
+.og-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 15px;
+  border-radius: 14px;
+  background: var(--og-bg-popover);
+  border: 1px solid rgba(77, 142, 255, 0.40);
+  color: var(--og-text-primary);
+  font-size: 13px;
+  backdrop-filter: blur(var(--blur-popover)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--blur-popover)) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 16px 40px rgba(0, 0, 0, 0.52);
+}
+
+.og-toast--success {
+  border-color: rgba(52, 211, 153, 0.48);
+}
+
+.og-toast--warn {
+  border-color: rgba(251, 191, 36, 0.48);
+  color: #fde68a;
+}
+
+.og-toast--danger {
+  border-color: rgba(248, 113, 113, 0.55);
+  color: #fecaca;
+}
+
+@media (max-width: 860px) {
+  .modal-backdrop--drawer {
+    align-items: flex-end;
+  }
+  .modal-dialog--drawer,
+  .modal-dialog--drawer-lg {
+    width: 100%;
+    height: auto;
+    max-height: 86dvh;
+    border-left: none;
+    border-top: 1px solid var(--og-border-strong);
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    padding-bottom: calc(20px + var(--safe-bottom));
+    animation: sheet-spring-open var(--dur-slow) var(--ease-spring) backwards;
+  }
+}

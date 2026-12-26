@@ -1,0 +1,522 @@
+/* ==========================================================================
+ * Obsidian Glass UI — Delta Extension: Admin Shells, Tabs, Stepper, KPI, Timeline & Tables
+ * Target Upstream Modules:
+ *   - styles/components/navigation-shells.css
+ *   - styles/components/cards-grids.css
+ *   - styles/components/tables-logs.css
+ * Conforms strictly to tokens.css (--og-*, --space-*, --radius-*, --dur-*, --ease-*)
+ * ========================================================================== */
+
+/* --------------------------------------------------------------------------
+ * 1. Enterprise Admin Sidebar, Header, Breadcrumb & Multi-Tab Strip
+ * -------------------------------------------------------------------------- */
+.og-admin-sidebar {
+  background: rgba(9, 13, 24, 0.74);
+  border-right: 1px solid var(--og-border-glass);
+  backdrop-filter: blur(var(--blur-popover)) saturate(155%);
+  -webkit-backdrop-filter: blur(var(--blur-popover)) saturate(155%);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.04);
+}
+
+.og-admin-header {
+  height: 56px;
+  padding: 0 var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  background: rgba(9, 13, 24, 0.68);
+  border-bottom: 1px solid var(--og-border-glass);
+  backdrop-filter: blur(var(--blur-popover)) saturate(155%);
+  -webkit-backdrop-filter: blur(var(--blur-popover)) saturate(155%);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.og-admin-nav-item {
+  width: 100%;
+  min-height: 34px;
+  padding: 7px 12px;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--og-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.og-admin-nav-item:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--og-text-primary);
+}
+
+.og-admin-nav-item.active,
+.og-admin-nav-item[aria-current="page"] {
+  background: var(--og-primary-soft);
+  border-color: rgba(77, 142, 255, 0.36);
+  color: #dbeafe;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Breadcrumb Trail */
+.og-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--og-text-muted);
+}
+
+.og-breadcrumb-sep {
+  color: rgba(255, 255, 255, 0.20);
+  user-select: none;
+}
+
+.og-breadcrumb-current {
+  color: var(--og-text-primary);
+  font-weight: 600;
+}
+
+/* Workspace Multi-Tab Chip Strip */
+.og-tab-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px var(--space-4);
+  overflow-x: auto;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(9, 13, 24, 0.42);
+}
+
+.og-tab-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--og-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.og-tab-chip:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--og-text-primary);
+}
+
+.og-tab-chip.active {
+  background: var(--og-primary-soft);
+  border-color: rgba(77, 142, 255, 0.42);
+  color: #93c5fd;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+ * 2. Horizontal Page Tabs (.og-tabs — Variants: --pill | --underline)
+ * -------------------------------------------------------------------------- */
+.og-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--og-border-glass);
+}
+
+.og-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--og-text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.og-tab-btn:hover:not(.active) {
+  color: var(--og-text-primary);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.og-tab-btn.active,
+.og-tab-btn[aria-selected="true"] {
+  background: rgba(77, 142, 255, 0.22);
+  border-color: rgba(77, 142, 255, 0.40);
+  color: #dbeafe;
+  font-weight: 600;
+}
+
+/* Underline Variant */
+.og-tabs--underline {
+  display: flex;
+  padding: 0;
+  gap: var(--space-4);
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.og-tabs--underline .og-tab-btn {
+  padding: 9px 4px;
+  border-radius: 0;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.og-tabs--underline .og-tab-btn.active,
+.og-tabs--underline .og-tab-btn[aria-selected="true"] {
+  background: transparent;
+  border-bottom-color: var(--og-primary);
+  color: #93c5fd;
+}
+
+/* --------------------------------------------------------------------------
+ * 3. Wizard Stepper (.og-stepper, .og-step-item)
+ * -------------------------------------------------------------------------- */
+.og-stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.og-step-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--og-text-muted);
+}
+
+.og-step-index {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--og-border-glass);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--og-text-secondary);
+  font-family: var(--og-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.og-step-item.active {
+  color: var(--og-text-primary);
+  font-weight: 600;
+}
+
+.og-step-item.active .og-step-index {
+  background: var(--og-primary);
+  border-color: rgba(177, 198, 249, 0.50);
+  color: #001c46;
+  box-shadow: 0 0 14px rgba(77, 142, 255, 0.36);
+}
+
+.og-step-item.done {
+  color: #86efac;
+}
+
+.og-step-item.done .og-step-index {
+  background: rgba(34, 197, 94, 0.20);
+  border-color: rgba(74, 222, 128, 0.40);
+  color: #86efac;
+}
+
+.og-step-connector {
+  flex: 1;
+  min-width: 24px;
+  height: 1px;
+  background: rgba(148, 163, 184, 0.22);
+}
+
+/* --------------------------------------------------------------------------
+ * 4. KPI Stat Metric Cards (.og-kpi-grid, .og-kpi-card)
+ * -------------------------------------------------------------------------- */
+.og-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--space-3);
+}
+
+.og-kpi-card {
+  padding: 15px 17px;
+  border-radius: var(--radius-md);
+  background: var(--og-bg-card);
+  border: 1px solid var(--og-border-glass);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.og-kpi-label {
+  font-size: 12px;
+  color: var(--og-text-secondary);
+}
+
+.og-kpi-value {
+  font-family: var(--og-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--og-text-primary);
+}
+
+.og-kpi-sub {
+  font-size: 11.5px;
+  color: var(--og-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+ * 5. Settings Hub Tile Grid (.og-hub-grid, .og-hub-tile + Accent Variants)
+ * -------------------------------------------------------------------------- */
+.og-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: var(--space-3);
+}
+
+.og-hub-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--og-border-glass);
+  background: var(--og-bg-subcard);
+  color: var(--og-text-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) ease,
+    background var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-spring-snappy),
+    box-shadow var(--dur-fast) ease;
+}
+
+.og-hub-tile:hover:not(:disabled) {
+  border-color: var(--og-border-strong);
+  background: rgba(77, 142, 255, 0.10);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+}
+
+.og-hub-tile:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.og-hub-tile:focus-visible {
+  outline: none;
+  border-color: rgba(77, 142, 255, 0.80);
+  box-shadow: 0 0 0 3.5px rgba(77, 142, 255, 0.22);
+}
+
+.og-hub-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--og-primary-soft);
+  border: 1px solid rgba(77, 142, 255, 0.30);
+  color: #93c5fd;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.og-hub-icon--indigo {
+  background: rgba(99, 102, 241, 0.18);
+  border-color: rgba(129, 140, 248, 0.34);
+  color: #c4b5fd;
+}
+
+.og-hub-icon--emerald {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.32);
+  color: #6ee7b7;
+}
+
+.og-hub-icon--amber {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(251, 191, 36, 0.34);
+  color: #fcd34d;
+}
+
+.og-hub-icon--rose {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(248, 113, 113, 0.34);
+  color: #fca5a5;
+}
+
+/* --------------------------------------------------------------------------
+ * 6. Auth Login Glass Card, Logo Ring, Empty State, Timeline & Split Workspace
+ * -------------------------------------------------------------------------- */
+.og-login-card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(168deg, rgba(17, 25, 46, 0.58) 0%, rgba(10, 14, 26, 0.74) 100%);
+  border: 1px solid var(--og-border-strong);
+  backdrop-filter: blur(var(--blur-popover)) saturate(165%);
+  -webkit-backdrop-filter: blur(var(--blur-popover)) saturate(165%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -1px 0 rgba(77, 142, 255, 0.08),
+    0 28px 80px rgba(0, 0, 0, 0.58),
+    0 0 64px rgba(77, 142, 255, 0.12);
+  animation: login-card-enter 460ms var(--ease-spring) backwards;
+}
+
+.og-login-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16%;
+  right: 16%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(177, 198, 249, 0.72), transparent);
+  pointer-events: none;
+}
+
+.og-logo-ring {
+  width: 76px;
+  height: 76px;
+  border-radius: var(--radius-lg);
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 30% 25%, rgba(77, 142, 255, 0.24), rgba(16, 22, 38, 0.68));
+  border: 1px solid var(--og-border-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    0 14px 36px rgba(0, 0, 0, 0.42),
+    0 0 36px rgba(77, 142, 255, 0.26);
+  transition: transform var(--dur-base) var(--ease-spring-pop), box-shadow var(--dur-base) var(--ease-spring);
+}
+
+.og-logo-ring:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+.og-empty-box {
+  text-align: center;
+  padding: 44px var(--space-5);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--og-border-glass);
+  background: rgba(16, 22, 38, 0.32);
+  color: var(--og-text-secondary);
+}
+
+/* Execution / Audit Timeline Feed */
+.og-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-left: 18px;
+  border-left: 1.5px solid rgba(148, 163, 184, 0.22);
+}
+
+.og-timeline-item {
+  position: relative;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--og-bg-subcard);
+  border: 1px solid var(--og-border-glass);
+}
+
+.og-timeline-node {
+  position: absolute;
+  left: -24px;
+  top: 14px;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--og-primary);
+  border: 2px solid var(--og-bg-deep);
+  box-shadow: 0 0 10px rgba(77, 142, 255, 0.45);
+}
+
+.og-timeline-node--success { background: var(--og-success); }
+.og-timeline-node--warn { background: var(--og-warning); }
+.og-timeline-node--danger { background: var(--og-danger); }
+
+/* Master-Detail Split Workspace */
+.og-split-workspace {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+/* --------------------------------------------------------------------------
+ * 7. Interactive, Sticky & Page-Size Variants of .glass-table & .og-pagination
+ * -------------------------------------------------------------------------- */
+.glass-table--interactive tbody > tr:hover {
+  background: rgba(77, 142, 255, 0.085);
+}
+
+.glass-table-row--selected,
+.glass-table-row--selected:hover {
+  background: rgba(77, 142, 255, 0.14);
+}
+
+.glass-table-row--error td:first-child {
+  box-shadow: inset 3px 0 0 var(--og-danger);
+}
+
+.glass-table--sticky thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: rgba(11, 16, 30, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.og-pagination-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--og-text-muted);
+}
+
+@media (max-width: 860px) {
+  .og-hub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .og-split-workspace {
+    grid-template-columns: 1fr;
+  }
+  .og-admin-header {
+    padding: 0 var(--space-3);
+  }
+}

@@ -23,3 +23,6 @@
 @import "./styles/components/navigation-shells.css";
 @import "./styles/components/media-waterfall.css";
 @import "./styles/components/tables-logs.css";
+
+/* Enterprise Admin & Controls Extension */
+@import "./obsidian-glass-admin.ext.css";
