@@ -1,0 +1,83 @@
+/* Obsidian Glass UI — Base Reset, Typography, Scrollbars & Squircle Enhancement */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--og-bg-deep);
+  color: var(--og-text-primary);
+  font-family: var(--og-font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--og-font-display);
+  letter-spacing: -0.02em;
+  color: var(--og-text-primary);
+}
+
+.mono-num,
+code,
+pre {
+  font-family: var(--og-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.muted-text {
+  color: var(--og-text-muted);
+}
+
+.hidden {
+  display: none !important;
+}
+
+::selection {
+  background: rgba(77, 142, 255, 0.34);
+  color: #ffffff;
+}
+
+/* Subtle Obsidian Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(177, 198, 249, 0.36);
+}
+
+/* Progressive Enhancement: Chrome Modern Squircle Corners */
+@supports (corner-shape: squircle) {
+  .glass-card,
+  .glass-subcard,
+  .modal-dialog,
+  .composer-popover,
+  .btn-primary,
+  .btn-ghost,
+  .btn-danger,
+  .glass-input,
+  .glass-textarea,
+  .template-card,
+  .model-card-tile,
+  .pe-variant-card,
+  .media-lib-card {
+    corner-shape: squircle;
+  }
+}

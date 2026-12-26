@@ -1,0 +1,195 @@
+/* Obsidian Glass UI — Buttons, Icon Actions, Unified Modal Close & Media Overlays */
+
+.btn-primary,
+.btn-ghost,
+.btn-danger,
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--ctl-h-md);
+  padding: 0 var(--space-5);
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform var(--dur-fast) var(--ease-spring-snappy),
+    background var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+}
+
+/* Primary CTA (Sapphire -> Indigo Glass Gradient) */
+.btn-primary {
+  background: linear-gradient(135deg, var(--og-primary) 0%, var(--og-accent-indigo) 100%);
+  border: 1px solid rgba(177, 198, 249, 0.36);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 24px rgba(77, 142, 255, 0.28);
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 12px 28px rgba(77, 142, 255, 0.38);
+}
+
+/* Ghost / Secondary Glass Button */
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--og-border-glass);
+  color: var(--og-text-primary);
+}
+.btn-ghost:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.10);
+  border-color: var(--og-border-strong);
+}
+
+/* Danger Action */
+.btn-danger {
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(239, 68, 68, 0.38);
+  color: #fca5a5;
+}
+.btn-danger:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: rgba(239, 68, 68, 0.26);
+  border-color: rgba(248, 113, 113, 0.55);
+  color: #ffffff;
+}
+
+/* Icon-Only Square Button */
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--og-border-glass);
+  color: var(--og-text-secondary);
+}
+.btn-icon:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.11);
+  border-color: var(--og-border-strong);
+  color: var(--og-text-primary);
+}
+
+/* Tactile Spring Press & Disabled Discipline */
+.btn-primary:active:not(:disabled),
+.btn-ghost:active:not(:disabled),
+.btn-danger:active:not(:disabled),
+.btn-icon:active:not(:disabled) {
+  transform: translateY(0) scale(0.975);
+}
+
+.btn-primary:disabled,
+.btn-ghost:disabled,
+.btn-danger:disabled,
+.btn-icon:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Size Scale */
+.btn-lg {
+  height: var(--ctl-h-lg);
+  padding: 0 var(--space-6);
+  font-size: 15px;
+  gap: 10px;
+  border-radius: var(--radius-md);
+}
+.btn-sm {
+  height: var(--ctl-h-sm);
+  padding: 0 15px;
+  font-size: 12.5px;
+  gap: 6px;
+  border-radius: var(--radius-sm);
+}
+.btn-xs {
+  height: var(--ctl-h-xs);
+  padding: 0 var(--space-3);
+  font-size: 12px;
+  gap: 5px;
+  border-radius: var(--radius-xs);
+}
+
+/* Unified Circular Modal & Popover Close Button */
+.modal-close-icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--og-text-secondary);
+  cursor: pointer;
+  transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-spring-snappy);
+}
+.modal-close-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--og-border-strong);
+  color: #f8fafc;
+}
+.modal-close-icon-btn:active {
+  transform: scale(0.94);
+}
+
+/* Frosted Media Corner Overlay Actions (Top-Right Download / Bottom-Left Edit) */
+.media-corner-download-btn,
+.media-corner-edit-btn {
+  position: absolute;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: rgba(8, 12, 24, 0.58);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #f8fafc;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-spring-snappy);
+}
+.media-corner-download-btn {
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+}
+.media-corner-edit-btn {
+  bottom: 10px;
+  left: 10px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+}
+.media-corner-download-btn:hover,
+.media-corner-edit-btn:hover {
+  background: rgba(15, 23, 42, 0.84);
+  border-color: rgba(177, 198, 249, 0.45);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 860px) {
+  .btn-primary:not(.btn-xs):not(.btn-sm) {
+    min-height: 44px;
+  }
+}

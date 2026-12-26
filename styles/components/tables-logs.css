@@ -1,0 +1,112 @@
+/* Obsidian Glass UI — Glass Data Tables, Sticky Log Lists, Structured KV Grids & Raw JSON Views */
+
+/* Standard Glass Data Table */
+.glass-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.glass-table th,
+.glass-table td {
+  padding: 13px 16px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.glass-table th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--og-text-muted);
+  white-space: nowrap;
+}
+.glass-table tbody tr {
+  transition: background var(--dur-fast) ease;
+}
+.glass-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+/* Compact Sticky-Header Server Logs Table */
+.slogs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.slogs-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  text-align: left;
+  padding: 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--og-text-muted);
+  background: rgba(15, 23, 42, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  white-space: nowrap;
+}
+.slogs-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  vertical-align: top;
+}
+.slogs-row {
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.slogs-row:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+.slogs-row.active {
+  background: rgba(99, 102, 241, 0.16);
+}
+.slogs-row.is-error td:first-child {
+  box-shadow: inset 3px 0 0 var(--og-danger);
+}
+
+/* Structured Key-Value Inspection Grid */
+.slogs-kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.slogs-kv-item {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.slogs-kv-item.full {
+  grid-column: 1 / -1;
+}
+.slogs-kv-key {
+  font-size: 10.5px;
+  color: var(--og-text-muted);
+  margin-bottom: 3px;
+  font-family: var(--og-font-mono);
+}
+.slogs-kv-val {
+  font-size: 12px;
+  color: var(--og-text-primary);
+  word-break: break-word;
+}
+.slogs-kv-val.pre-wrap {
+  white-space: pre-wrap;
+  font-family: var(--og-font-mono);
+  font-size: 11.5px;
+}
+
+/* Redacted Raw JSON Payload Viewer */
+.slogs-raw-pre {
+  margin: 0;
+  padding: 12px;
+  border-radius: var(--radius-xs);
+  background: rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  font-family: var(--og-font-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

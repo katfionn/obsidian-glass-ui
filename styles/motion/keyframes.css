@@ -1,0 +1,99 @@
+/* Obsidian Glass UI — GPU-Composited Keyframes Library
+ * Rule: Only animate `transform`, `opacity`, and `background-position` (shimmer).
+ * NEVER put `transform` on `viewEnter` (breaks `position: fixed` descendants).
+ */
+
+/* 1. Transform-Safe View Enter (Opacity-Only, Safe for Fixed Bottom Docks) */
+@keyframes viewEnter {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes historyFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* 2. Card & Surface Entrance */
+@keyframes surfaceRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes login-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 3. Modal & Mobile Bottom Sheet Spring Entrances */
+@keyframes modal-spring-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sheet-spring-open {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 4. Dropdown / Popover Directional Spring Pops */
+@keyframes gs-pop-down {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes gs-pop-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 5. Skeleton Shimmer, Spinner & Indeterminate Progress */
+@keyframes glass-shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes og-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes op-indeterminate {
+  0%   { transform: translateX(-110%); }
+  100% { transform: translateX(260%); }
+}

@@ -1,0 +1,25 @@
+/* Obsidian Glass UI v2.0.0 — Full Bundle Entry
+ * Import this single file for the complete design system,
+ * or cherry-pick individual modules under ./styles/base/, ./styles/motion/, ./styles/components/.
+ */
+
+@import "./tokens.css";
+
+/* Base Foundation */
+@import "./styles/base/reset.css";
+@import "./styles/base/surfaces.css";
+
+/* Motion & Ambient Lighting */
+@import "./styles/motion/keyframes.css";
+@import "./styles/motion/ambient-lights.css";
+@import "./styles/motion/transitions.css";
+
+/* Components */
+@import "./styles/components/buttons.css";
+@import "./styles/components/badges-pills.css";
+@import "./styles/components/forms-inputs.css";
+@import "./styles/components/popovers-modals.css";
+@import "./styles/components/cards-grids.css";
+@import "./styles/components/navigation-shells.css";
+@import "./styles/components/media-waterfall.css";
+@import "./styles/components/tables-logs.css";

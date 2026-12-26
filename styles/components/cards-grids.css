@@ -1,0 +1,253 @@
+/* Obsidian Glass UI — Cards & Interactive Selection Grids
+ * Covers: 2x3 Model Cards, Template Cards, Color Palette Cards, Billing-Variant Cards & Media Library Cards
+ */
+
+/* 1. 2x3 Scrollable Model Card Popover Grid */
+.model-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-height: 258px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.model-card-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 74px;
+  padding: 11px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--og-border-glass);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--og-text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease, transform var(--dur-fast) var(--ease-spring-snappy);
+}
+.model-card-tile:hover {
+  border-color: var(--og-border-strong);
+  background: rgba(77, 142, 255, 0.10);
+  transform: translateY(-1px);
+}
+.model-card-tile.active {
+  border-color: var(--og-primary);
+  background: var(--og-primary-soft);
+  box-shadow: 0 0 0 2px rgba(77, 142, 255, 0.22);
+}
+.mct-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.mct-name {
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mct-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--og-text-muted);
+}
+
+/* 2. Two-Step Provider & Billing-Variant Card Grid */
+.pe-variant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px;
+}
+.pe-variant-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--og-text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease, transform var(--dur-fast) var(--ease-spring-snappy), box-shadow var(--dur-fast) ease;
+}
+.pe-variant-card:hover {
+  border-color: rgba(129, 140, 248, 0.45);
+  background: rgba(99, 102, 241, 0.09);
+  transform: translateY(-1px);
+}
+.pe-variant-card.active {
+  border-color: #818cf8;
+  background: rgba(99, 102, 241, 0.18);
+  box-shadow: 0 0 0 2px rgba(129, 140, 248, 0.25);
+}
+.pe-variant-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pe-variant-card-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.pe-variant-card-url {
+  font-size: 11px;
+  color: var(--og-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 3. Media Library Picker Card Grid */
+.media-lib-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 12px;
+  align-content: start;
+}
+.media-lib-card {
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--og-text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-spring-snappy), background var(--dur-fast) ease;
+}
+.media-lib-card:hover {
+  border-color: rgba(129, 140, 248, 0.50);
+  transform: translateY(-2px);
+}
+.media-lib-card.selected {
+  border-color: #818cf8;
+  background: rgba(99, 102, 241, 0.18);
+  box-shadow: 0 0 0 2px rgba(129, 140, 248, 0.28);
+}
+.media-lib-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.media-lib-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.media-lib-order-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--og-accent-indigo);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}
+.media-lib-meta {
+  padding: 7px 3px 2px;
+}
+.media-lib-name {
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.media-lib-time {
+  font-size: 10.5px;
+  color: var(--og-text-muted);
+  margin-top: 2px;
+}
+
+/* 4. Visual Template Picker & Color Palette Cards */
+.template-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.template-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--og-border-glass);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--og-text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-spring-snappy), box-shadow var(--dur-fast) ease;
+}
+.template-card:hover {
+  border-color: var(--og-border-strong);
+  transform: translateY(-2px);
+}
+.template-card.active {
+  border-color: var(--og-primary);
+  box-shadow: 0 0 0 2px rgba(77, 142, 255, 0.28);
+}
+
+.palette-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.palette-card {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--og-border-glass);
+  background: rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-spring-snappy);
+}
+.palette-card:hover {
+  border-color: var(--og-border-strong);
+  transform: translateY(-2px);
+}
+.palette-card.active {
+  border-color: var(--og-primary);
+  box-shadow: 0 0 0 2px rgba(77, 142, 255, 0.25);
+}
+.palette-card-banner {
+  position: relative;
+  height: 54px;
+}
+.palette-card-swatches {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  height: 14px;
+}
+.palette-card-title {
+  padding: 7px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--og-text-primary);
+}
+
+@media (max-width: 720px) {
+  .model-card-grid {
+    grid-template-columns: 1fr;
+  }
+  .template-card-grid,
+  .palette-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

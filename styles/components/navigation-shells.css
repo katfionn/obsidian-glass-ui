@@ -1,0 +1,158 @@
+/* Obsidian Glass UI — Navigation Shells, Split Pills, Domain Rail, Pagination & Full-Screen Consoles */
+
+/* 1. Split Oval Top-Bar Pill (+ New Session | History) */
+.split-oval-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: rgba(13, 20, 36, 0.62);
+  backdrop-filter: blur(var(--blur-card)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--blur-card)) saturate(150%);
+  border: 1px solid var(--og-border-glass);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.split-oval-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--og-text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+.split-oval-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+.split-oval-divider {
+  width: 1px;
+  height: 16px;
+  background: rgba(148, 163, 184, 0.24);
+  margin: 0 2px;
+}
+
+/* 2. Compact Vertical Left Domain Rail (Zero Dead Vertical Space) */
+.domain-rail {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  gap: 6px;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--og-border-glass);
+}
+.domain-rail-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 8px 12px;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--og-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+.domain-rail-btn:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--og-text-primary);
+}
+.domain-rail-btn.active {
+  background: var(--og-primary-soft);
+  border-color: rgba(77, 142, 255, 0.36);
+  color: #dbeafe;
+}
+
+/* 3. Server Pagination Bar (.og-pagination) */
+.og-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 12px 4px 4px;
+}
+.og-pagination-meta {
+  font-size: 12.5px;
+  color: var(--og-text-muted);
+}
+.og-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.og-page-btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--og-border-glass);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--og-text-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+.og-page-btn:hover:not(:disabled):not(.active) {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: var(--og-border-strong);
+}
+.og-page-btn.active {
+  background: #2563eb;
+  border-color: #60a5fa;
+  color: #ffffff;
+}
+.og-page-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+.og-page-ellipsis {
+  padding: 0 4px;
+  color: var(--og-text-muted);
+  font-size: 12px;
+}
+
+/* 4. Standalone Full-Screen Console Shell (e.g., /server-log) */
+.server-logs-fullscreen {
+  width: 100%;
+  max-width: 100%;
+  min-height: calc(100vh - 74px);
+  padding: 82px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.slogs-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+}
+.slogs-split-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(360px, 1fr);
+  gap: var(--space-3);
+  min-height: calc(100vh - 165px);
+}
+@media (max-width: 1080px) {
+  .slogs-split-grid {
+    grid-template-columns: 1fr;
+  }
+}

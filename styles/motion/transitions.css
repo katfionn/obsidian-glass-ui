@@ -1,0 +1,96 @@
+/* Obsidian Glass UI — Transitions, Skeletons, Spinners & @starting-style Reveals */
+
+/* Opacity-only pane fade (transform-safe for fixed docks) */
+.pane-fade-in {
+  animation: viewEnter var(--dur-base) var(--ease-spring) both;
+}
+
+/* Rising card reveal */
+.surface-rise-in {
+  animation: surfaceRise var(--dur-slow) var(--ease-spring) both;
+}
+
+/* Popover directional spring classes */
+.pop-down-in {
+  animation: gs-pop-down var(--dur-fast) var(--ease-spring-snappy) both;
+}
+.pop-up-in {
+  animation: gs-pop-up var(--dur-fast) var(--ease-spring-snappy) both;
+}
+
+/* Native CSS @starting-style smooth entry for popovers & dialogs */
+@supports (selector(:popover-open)) {
+  .composer-popover:not(.hidden),
+  .modal-dialog {
+    transition: opacity var(--dur-base) var(--ease-spring), transform var(--dur-base) var(--ease-spring);
+  }
+  @starting-style {
+    .composer-popover:not(.hidden),
+    .modal-dialog {
+      opacity: 0;
+      transform: translateY(8px) scale(0.975);
+    }
+  }
+}
+
+/* Zero-Blank-Flash Shimmer Layer */
+.shimmer-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: rgba(148, 163, 184, 0.06);
+}
+.shimmer-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(177, 198, 249, 0.14) 50%,
+    transparent 100%
+  );
+  animation: glass-shimmer 1.45s ease-in-out infinite;
+}
+
+/* Circular Glass Spinner */
+.og-spinner {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(148, 163, 184, 0.22);
+  border-top-color: var(--og-primary);
+  animation: og-spin 0.8s linear infinite;
+  display: inline-block;
+}
+
+/* Indeterminate Progress Bar */
+.og-progress-track {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  overflow: hidden;
+}
+.og-progress-bar--indeterminate {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--og-primary), var(--og-accent-indigo));
+  animation: op-indeterminate 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Accessibility: Honor OS Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

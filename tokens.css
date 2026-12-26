@@ -1,10 +1,12 @@
-/* Obsidian Glass UI v1.0.0 — Unified Design Tokens & Base Primitives
- * Open-source specification tokens shared by AIVeo3 Studio & compatible apps.
+/* Obsidian Glass UI v2.0.0 — Unified Design Tokens & Base Primitives
+ * Open-source Obsidian-Sapphire Glassmorphism Design System.
  * License: MIT
  */
 
 :root {
-  /* Color & Surface Hierarchy */
+  /* =====================================================================
+   * 1. Color & Surface Hierarchy (Obsidian-Sapphire)
+   * ===================================================================== */
   --og-bg-deep: #060913;
   --og-surface: #0b0e15;
   --og-surface-low: #10131a;
@@ -14,8 +16,9 @@
   --og-bg-subcard: rgba(16, 22, 38, 0.48);
   --og-bg-popover: rgba(11, 16, 30, 0.88);
   --og-bg-input: rgba(9, 14, 26, 0.72);
+  --og-bg-backdrop: rgba(4, 6, 13, 0.72);
 
-  /* Borders & Specular */
+  /* Borders & Specular Reflection */
   --og-border-glass: rgba(148, 163, 184, 0.16);
   --og-border-strong: rgba(177, 198, 249, 0.28);
   --og-border-specular: rgba(255, 255, 255, 0.20);
@@ -34,7 +37,16 @@
   --og-warning: #f59e0b;
   --og-danger: #ef4444;
 
-  /* Spacing Rhythm (4px / 8px Grid) */
+  /* =====================================================================
+   * 2. Typography Stacks
+   * ===================================================================== */
+  --og-font-display: "Wix Madefor Display", "Instrument Sans", "PingFang SC", -apple-system, sans-serif;
+  --og-font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+  --og-font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* =====================================================================
+   * 3. Spacing Rhythm (4px / 8px Base Grid)
+   * ===================================================================== */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -50,7 +62,9 @@
   --ctl-h-lg: 48px;
   --ctl-h-input: 46px;
 
-  /* Smooth Organic Corner Radii */
+  /* =====================================================================
+   * 4. Smooth Organic Corner Radii
+   * ===================================================================== */
   --radius-xs: 10px;
   --radius-sm: 12px;
   --radius-md: 16px;
@@ -58,20 +72,52 @@
   --radius-xl: 26px;
   --radius-pill: 9999px;
 
-  /* Blur & Elevation */
+  /* =====================================================================
+   * 5. Blur, Elevation & Safe Areas
+   * ===================================================================== */
   --blur-card: 16px;
   --blur-popover: 22px;
+  --blur-backdrop: 8px;
   --shadow-card: inset 0 1px 0 var(--og-border-specular), 0 18px 46px rgba(0, 0, 0, 0.36);
   --shadow-popover: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 24px 64px rgba(0, 0, 0, 0.58);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
 
-  /* Motion */
+  /* =====================================================================
+   * 6. Motion & Easing Curves
+   * ===================================================================== */
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring-snappy: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-spring-pop: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 320ms;
+
+  /* =====================================================================
+   * 7. Semantic Aliases (Backward-Compatible Shorthand)
+   * ===================================================================== */
+  --bg-deep: var(--og-bg-deep);
+  --surface: var(--og-surface);
+  --bg-card: var(--og-bg-card);
+  --bg-subcard: var(--og-bg-subcard);
+  --bg-popover: var(--og-bg-popover);
+  --bg-input: var(--og-bg-input);
+  --border-glass: var(--og-border-glass);
+  --border-strong: var(--og-border-strong);
+  --border-specular: var(--og-border-specular);
+  --text-primary: var(--og-text-primary);
+  --text-secondary: var(--og-text-secondary);
+  --text-muted: var(--og-text-muted);
+  --primary: var(--og-primary);
+  --primary-soft: var(--og-primary-soft);
+  --accent-indigo: var(--og-accent-indigo);
+  --accent-glow: var(--og-accent-glow);
+  --success: var(--og-success);
+  --warning: var(--og-warning);
+  --danger: var(--og-danger);
 }
 
-
-/* v1.1.0 — Unified Geometric SVG Icon Utility Classes */
+/* Unified Geometric SVG Icon Utility Classes */
 .ui-ico {
   width: 15px;
   height: 15px;
@@ -81,4 +127,5 @@
 }
 .ui-ico-xs { width: 12px; height: 12px; }
 .ui-ico-sm { width: 14px; height: 14px; }
+.ui-ico-md { width: 18px; height: 18px; }
 .ui-ico-lg { width: 26px; height: 26px; }
