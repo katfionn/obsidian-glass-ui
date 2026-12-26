@@ -67,11 +67,11 @@ import {
 } from 'obsidian-glass-ui/adapters/react';
 
 export function Dashboard() {
-  const { ecoMode, toggleEcoMode } = useOgEcoMode();
+  const [ecoMode, setEcoMode] = useOgEcoMode();
   return (
     <>
       <OgAmbientBackdrop cursorGlow />
-      <OgButton variant="primary" onClick={toggleEcoMode}>
+      <OgButton variant="primary" onClick={() => setEcoMode(!ecoMode)}>
         {ecoMode ? '关闭省电模式' : '开启省电模式'}
       </OgButton>
     </>
